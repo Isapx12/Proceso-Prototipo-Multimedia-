@@ -1,0 +1,189 @@
+/*ESTILOS GENERALES (Móvil First / Base)*/
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: rgb(22, 0, 41);
+}
+
+h2{
+    color: aliceblue;
+    text-align: center;
+    padding: 10px 0;
+}
+
+h1{
+    font-size: 40px;
+    color: rgb(80, 20, 35);
+    text-align: center;
+}
+
+/* Ocultar el checkbox del menú por defecto */
+.menu-checkbox {
+    display: none;
+}
+
+.menu-button {
+    display: none;
+}
+
+/*DISEÑO PARA PC*/
+nav {
+    min-height: 10vh;
+    border: 2px black solid;
+    background-color: rgb(119, 51, 68);
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    list-style: none;
+    flex-wrap: wrap; /* Evita que se rompa el diseño si achicas la pantalla */
+}
+
+.nav-menu li {
+    background-color: rgb(227, 181, 164);
+    width: 150px; /* Reducido un poco para que quepan mejor los 7 botones */
+    height: 45px;
+    margin: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.nav-menu li:hover {
+    background-color: rgb(80, 20, 35);
+    transform: scale(95%);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    width: 100%;
+}
+
+.nav-menu a h3 {
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+}
+
+/* Contenedores de contenido */
+header {
+    height: 35vh;
+    border: 2px black solid;
+    background-color: rgb(245, 233, 226);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section, main, aside {
+    height: 45vh;
+    border: 2px black solid;
+    background-color: rgb(245, 233, 226);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+footer {
+    height: 10vh;
+    border: 2px black solid;
+    background-color: rgb(245, 233, 226);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* MEDIA QUERY: TABLETS Y MÓVILES (< 992px)*/
+@media (max-width: 992px) {
+    
+    nav {
+        justify-content: flex-end; /* Alinea la hamburguesa a la derecha */
+        padding: 0 20px;
+        position: relative;
+        z-index: 100;
+    }
+
+    /* Mostrar botón hamburguesa */
+    .menu-button {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        cursor: pointer;
+    }
+
+    /* Líneas del botón hamburguesa */
+    .menu-button span {
+        display: block;
+        height: 4px;
+        width: 100%;
+        background-color: white;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+
+    /* Ocultar el menú horizontal por defecto */
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgb(119, 51, 68);
+        border-bottom: 2px solid black;
+        padding-bottom: 20px;
+    }
+
+    /* Estilo de los botones del menú desplegado en vertical */
+    .nav-menu li {
+        width: 80%;
+        margin: 10px auto; /* Centra los botones */
+        height: 50px;
+    }
+
+    /*Cuando el checkbox esté marcado, muestra el menú */
+    .menu-checkbox:checked ~ .nav-menu {
+        display: flex;
+    }
+
+    /* Ajustes menores de altura para que en móvil respiren mejor las cajas */
+    section, main, aside {
+        height: auto;
+        min-height: 30vh;
+        padding: 20px 0;
+    }
+    
+    h1 {
+        font-size: 32px;
+    }
+}
+
+/* CAMBIO DE COLORES BRIEF*/
+.BriefHeader {
+    background-color: rgb(136, 64, 57);
+    color: rgb(245, 233, 226);
+}
+
+.ConceptoGraficoHeader {
+    background-color: rgb(242, 178, 119);
+    color: rgb(245, 233, 226);
+}
+
+.SketchHeader {
+    background-color: rgb(89, 90, 130);
+    color: rgb(80, 20, 35);
+}
+
